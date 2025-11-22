@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blame Wheel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>The Blame Wheel</h1>
+            <p>Who broke the build? Spin to find out.</p>
+        </header>
+
+        <div class="main-content">
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <button id="spinBtn">SPIN</button>
+            </div>
+
+            <div class="controls">
+                <div class="input-group">
+                    <input type="text" id="nameInput" placeholder="Enter name/cause..." maxlength="20">
+                    <button id="addBtn">Add</button>
+                </div>
+                
+                <div class="list-header">
+                    <h3>Blame List</h3>
+                    <button id="clearBtn" class="text-btn">Clear All</button>
+                </div>
+                <ul id="nameList">
+                    <!-- List items injected by JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>It's <span id="winnerName">Someone's</span> Fault!</h2>
+            <p class="blame-text">The wheel has spoken.</p>
+            <button id="closeModalBtn">Accept Fate</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
